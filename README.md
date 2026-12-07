@@ -47,8 +47,10 @@ date `2025-12-31`.
 | OOT frequency calibration | 0.982 actual-to-predicted |
 | OOT pure-premium calibration | 0.866 actual-to-predicted |
 | Policies flagged for indicated increase review | 33.59% |
-| Chain Ladder IBNR | TRY 170.58M |
-| Bornhuetter-Ferguson IBNR | TRY 160.00M |
+| Case reserves on reported claims | TRY 160.72M |
+| Chain Ladder unpaid (case + IBNR) / IBNR | TRY 170.58M / TRY 9.86M |
+| Bornhuetter-Ferguson unpaid (case + IBNR) / IBNR | TRY 160.00M / TRY -0.72M |
+| Synthetic true IBNR (backtest) | TRY 9.73M |
 | Human-review queue | 427 claims / 5.01% |
 | Triage precision / lift | 12.88% / 3.47x |
 | Automated claim denials | 0 |

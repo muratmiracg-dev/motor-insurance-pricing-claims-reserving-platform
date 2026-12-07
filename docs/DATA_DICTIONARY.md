@@ -87,6 +87,6 @@ silently distort development factors or reserve indications.
 | --- | --- | --- |
 | `policy_modeling_frame` | Policy | Exposure, claims, features, and targets |
 | `policy_pricing_scores` | Policy | Frequency, severity, pure premium, indication |
-| `reserve_by_accident_quarter` | Accident quarter | Paid, ultimate, IBNR, and backtest |
+| `reserve_by_accident_quarter` | Accident quarter | Paid, case reserve, ultimate, unpaid (`*_unpaid` = ultimate − paid = case reserve + IBNR), IBNR (`*_ibnr` = unpaid − case reserve; negative = case-reserve redundancy), and backtest |
 | `claim_triage_scores` | Claim | Review score, priority, and reason codes |
 | `segment_performance` | Dimension member | Premium, loss, frequency, severity, loss ratio |

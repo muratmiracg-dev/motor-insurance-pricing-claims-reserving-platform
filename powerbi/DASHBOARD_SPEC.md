@@ -73,7 +73,7 @@ which accident periods drive the gap?
 
 | Zone | Visual | Fields / measures | Decision cue |
 | --- | --- | --- | --- |
-| Header | KPI cards | Latest Paid; Chain Ladder IBNR; BF IBNR; Method Gap | Challenger sensitivity |
+| Header | KPI cards | Reserving Case Reserve; Chain Ladder Unpaid (case + IBNR); Chain Ladder IBNR; BF IBNR | IBNR is unpaid minus case reserves; do not add it to the full unpaid amount |
 | Left | Paid triangle heatmap | Accident quarter x development quarter; cumulative paid | Development maturity |
 | Center | Combo chart | Accident quarter; latest paid, CL ultimate, BF ultimate | Period contribution |
 | Right | Development-factor line | Development quarter; age-to-age factor | Tail behavior |

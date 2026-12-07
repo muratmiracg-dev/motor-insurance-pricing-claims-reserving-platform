@@ -27,8 +27,21 @@ class VerifiedArtifactTests(unittest.TestCase):
     def test_reserving_and_triage_controls(self) -> None:
         reserve = self.manifest["reserving_validation"]
         triage = self.manifest["fraud_triage_validation"]
-        self.assertGreaterEqual(reserve["chain_ladder_ibnr"], 0)
-        self.assertGreaterEqual(reserve["bornhuetter_ferguson_ibnr"], 0)
+        self.assertGreaterEqual(reserve["chain_ladder_unpaid"], 0)
+        self.assertGreaterEqual(reserve["bornhuetter_ferguson_unpaid"], 0)
+        # IBNR must not double-count the case reserves already held on reported claims.
+        self.assertAlmostEqual(
+            reserve["chain_ladder_ibnr"],
+            reserve["chain_ladder_unpaid"] - reserve["case_reserve"],
+            places=1,
+        )
+        kpis = json.loads((PROJECT_ROOT / "artifacts" / "metrics" / "portfolio_kpis.json").read_text())
+        self.assertLess(reserve["chain_ladder_ibnr"], reserve["chain_ladder_unpaid"])
+        self.assertAlmostEqual(
+            reserve["latest_paid"] + reserve["case_reserve"],
+            kpis["incurred_claims"],
+            delta=1.0,
+        )
         self.assertGreater(triage["precision_lift_vs_random"], 1)
         self.assertEqual(triage["automated_claim_denials"], 0)
 

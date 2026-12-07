@@ -150,7 +150,7 @@ def _mockups(f: dict[str, pd.DataFrame]) -> None:
 
     r=f["reserve_quarter"]; tri=f["paid_triangle_long"]; piv=tri.pivot(index="accident_quarter",columns="development_quarter",values="cumulative_paid")
     fig=_canvas("Reserving & IBNR","Method comparison, development maturity, and synthetic backtest")
-    _card(fig,.04,"Latest paid",f"₺{r.latest_paid.sum()/1e6:.1f}M"); _card(fig,.275,"Chain Ladder IBNR",f"₺{r.chain_ladder_ibnr.sum()/1e6:.1f}M"); _card(fig,.51,"BF IBNR",f"₺{r.bf_ibnr.sum()/1e6:.1f}M"); _card(fig,.745,"Method gap",f"₺{(r.chain_ladder_ibnr.sum()-r.bf_ibnr.sum())/1e6:.1f}M",AMBER)
+    _card(fig,.04,"Case reserve",f"₺{r.case_reserve.sum()/1e6:.1f}M"); _card(fig,.275,"CL unpaid (case + IBNR)",f"₺{r.chain_ladder_unpaid.sum()/1e6:.1f}M"); _card(fig,.51,"Chain Ladder IBNR",f"₺{r.chain_ladder_ibnr.sum()/1e6:.1f}M"); _card(fig,.745,"BF IBNR",f"₺{r.bf_ibnr.sum()/1e6:.1f}M",AMBER)
     ax=fig.add_axes([.04,.14,.43,.57]); _style(ax,"Cumulative paid triangle (₺M)"); im=ax.imshow(piv/1e6,aspect="auto",cmap="Blues"); ax.set_yticks(range(len(piv.index)),piv.index); ax.set_xticks(range(len(piv.columns)),piv.columns); fig.colorbar(im,ax=ax,shrink=.7)
     ax=fig.add_axes([.54,.14,.42,.57]); _style(ax,"Ultimate by accident quarter"); x=np.arange(len(r)); ax.plot(x,r.chain_ladder_ultimate/1e6,color=NAVY,marker="o",label="Chain Ladder"); ax.plot(x,r.bf_ultimate/1e6,color=AMBER,marker="o",label="BF"); ax.bar(x,r.latest_paid/1e6,color=TEAL,alpha=.5,label="Latest paid"); ax.set_xticks(x,r.accident_quarter,rotation=45); ax.legend(frameon=False,fontsize=8)
     _save(fig,"05_reserving_ibnr.png")

@@ -126,11 +126,22 @@ SUM ( ReserveQuarter[latest_paid] )
 Chain Ladder Ultimate :=
 SUM ( ReserveQuarter[chain_ladder_ultimate] )
 
+Reserving Case Reserve :=
+SUM ( ReserveQuarter[case_reserve] )
+
+-- Paid-triangle methods estimate the whole unpaid liability (case reserves + IBNR).
+Chain Ladder Unpaid :=
+SUM ( ReserveQuarter[chain_ladder_unpaid] )
+
+-- IBNR = unpaid - case reserves already held; negative means case-reserve redundancy.
 Chain Ladder IBNR :=
 SUM ( ReserveQuarter[chain_ladder_ibnr] )
 
 Bornhuetter Ferguson Ultimate :=
 SUM ( ReserveQuarter[bf_ultimate] )
+
+Bornhuetter Ferguson Unpaid :=
+SUM ( ReserveQuarter[bf_unpaid] )
 
 Bornhuetter Ferguson IBNR :=
 SUM ( ReserveQuarter[bf_ibnr] )

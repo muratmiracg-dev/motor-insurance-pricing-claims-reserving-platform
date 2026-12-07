@@ -158,8 +158,18 @@ class PipelineComponentTests(unittest.TestCase):
             self.datasets["claims"],
             self.config.expected_loss_ratio,
         )
-        self.assertGreaterEqual(result.portfolio_summary["chain_ladder_ibnr"], 0)
-        self.assertGreaterEqual(result.portfolio_summary["bornhuetter_ferguson_ibnr"], 0)
+        summary = result.portfolio_summary
+        self.assertGreaterEqual(summary["chain_ladder_unpaid"], 0)
+        self.assertGreaterEqual(summary["bornhuetter_ferguson_unpaid"], 0)
+        # Paid-basis methods: unpaid = case reserves held + IBNR, so IBNR excludes case reserves.
+        reported_case = float(self.datasets["claims"]["case_reserve"].sum())
+        self.assertAlmostEqual(summary["case_reserve"], reported_case, places=1)
+        for method in ("chain_ladder", "bornhuetter_ferguson"):
+            self.assertAlmostEqual(
+                summary[f"{method}_unpaid"],
+                summary["case_reserve"] + summary[f"{method}_ibnr"],
+                places=1,
+            )
         self.assertTrue((result.development_factors["age_to_age_factor"] >= 1).all())
 
     def test_reserving_rejects_invalid_expected_loss_ratios(self) -> None:

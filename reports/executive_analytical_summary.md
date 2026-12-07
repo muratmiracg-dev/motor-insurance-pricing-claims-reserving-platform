@@ -21,8 +21,13 @@
 
 ## Reserving
 
-- Chain Ladder IBNR: TRY 170,579,807.40
-- Bornhuetter-Ferguson IBNR: TRY 159,997,186.77
+Paid-triangle methods estimate the whole unpaid liability; IBNR is what remains after the
+case reserves already held on reported claims.
+
+- Case reserves on reported claims: TRY 160,721,062.08
+- Chain Ladder unpaid (case + IBNR): TRY 170,579,807.40; IBNR: TRY 9,858,745.32
+- Bornhuetter-Ferguson unpaid (case + IBNR): TRY 159,997,186.77; IBNR: TRY -723,875.31
+- Synthetic true IBNR (backtest only): TRY 9,734,989.59
 - Chain Ladder total error vs synthetic truth: 0.01%
 - Bornhuetter-Ferguson total error vs synthetic truth: -1.17%
 

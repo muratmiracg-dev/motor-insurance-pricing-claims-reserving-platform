@@ -52,7 +52,7 @@ prioritize a small set of suspicious claims for authorized human review.
 | Data quality | No orphan policies, claims, or payments; no negative financial amounts |
 | Frequency | OOT predicted/actual frequency calibration ratio between 0.85 and 1.15 |
 | Pure premium | OOT predicted/actual ultimate calibration ratio between 0.80 and 1.20 |
-| Reserving | Portfolio reserve error reported transparently; no negative IBNR |
+| Reserving | Portfolio reserve error reported transparently; no negative unpaid reserve; IBNR reported net of case reserves (a negative value signals case-reserve redundancy) |
 | Triage | Review queue near configured 5%; precision lift above random review |
 | Governance | Zero automatic denials; every reviewed claim receives reason codes |
 | Reproducibility | Same seed produces identical core records and metrics |

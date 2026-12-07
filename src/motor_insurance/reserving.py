@@ -230,7 +230,7 @@ def chain_ladder(
                 "latest_development_quarter": last_development,
                 "latest_paid": latest_paid,
                 "chain_ladder_ultimate": chain_ultimate,
-                "chain_ladder_ibnr": max(chain_ultimate - latest_paid, 0.0),
+                "chain_ladder_unpaid": max(chain_ultimate - latest_paid, 0.0),
                 "reported_percentage": reported_percentage,
             }
         )
@@ -249,7 +249,26 @@ def chain_ladder(
         summary["latest_paid"]
         + summary["expected_ultimate"] * (1.0 - summary["reported_percentage"])
     )
-    summary["bf_ibnr"] = np.maximum(summary["bf_ultimate"] - summary["latest_paid"], 0.0)
+    summary["bf_unpaid"] = np.maximum(summary["bf_ultimate"] - summary["latest_paid"], 0.0)
+
+    # The triangle is on a paid basis, so ultimate minus paid is the whole unpaid liability:
+    # case reserves on reported claims plus IBNR. IBNR is what remains after the case
+    # reserves already held (ultimate minus reported incurred). It can be negative for a
+    # quarter whose case reserves exceed the indicated unpaid amount (case-reserve redundancy).
+    case = claims.copy()
+    case["accident_quarter"] = pd.to_datetime(case["claim_date"]).dt.to_period("Q").astype(str)
+    if "case_reserve" in case.columns:
+        case_amount = pd.to_numeric(case["case_reserve"], errors="coerce")
+        if not np.isfinite(case_amount).all() or (case_amount < 0).any():
+            raise ValueError("case_reserve must contain only finite non-negative values")
+        case["case_reserve"] = case_amount
+    else:
+        case["case_reserve"] = 0.0
+    case_by_quarter = case.groupby("accident_quarter", as_index=False)["case_reserve"].sum()
+    summary = summary.merge(case_by_quarter, on="accident_quarter", how="left")
+    summary["case_reserve"] = summary["case_reserve"].fillna(0.0)
+    summary["chain_ladder_ibnr"] = summary["chain_ladder_unpaid"] - summary["case_reserve"]
+    summary["bf_ibnr"] = summary["bf_unpaid"] - summary["case_reserve"]
 
     truth = claims.copy()
     truth["accident_quarter"] = pd.to_datetime(truth["claim_date"]).dt.to_period("Q").astype(str)
@@ -268,13 +287,20 @@ def chain_ladder(
     total_chain_ultimate = float(summary["chain_ladder_ultimate"].sum())
     total_bf_ultimate = float(summary["bf_ultimate"].sum())
     total_truth = float(summary["synthetic_true_ultimate"].sum())
+    total_case = float(summary["case_reserve"].sum())
+    chain_unpaid = max(total_chain_ultimate - total_latest_paid, 0.0)
+    bf_unpaid = max(total_bf_ultimate - total_latest_paid, 0.0)
     portfolio_summary = {
         "latest_paid": round(total_latest_paid, 2),
+        "case_reserve": round(total_case, 2),
         "chain_ladder_ultimate": round(total_chain_ultimate, 2),
-        "chain_ladder_ibnr": round(max(total_chain_ultimate - total_latest_paid, 0.0), 2),
+        "chain_ladder_unpaid": round(chain_unpaid, 2),
+        "chain_ladder_ibnr": round(chain_unpaid - total_case, 2),
         "bornhuetter_ferguson_ultimate": round(total_bf_ultimate, 2),
-        "bornhuetter_ferguson_ibnr": round(max(total_bf_ultimate - total_latest_paid, 0.0), 2),
+        "bornhuetter_ferguson_unpaid": round(bf_unpaid, 2),
+        "bornhuetter_ferguson_ibnr": round(bf_unpaid - total_case, 2),
         "synthetic_true_ultimate": round(total_truth, 2),
+        "synthetic_true_ibnr": round(total_truth - total_latest_paid - total_case, 2),
         "chain_ladder_total_error_pct": round((total_chain_ultimate - total_truth) / max(total_truth, 1.0), 6),
         "bornhuetter_ferguson_total_error_pct": round((total_bf_ultimate - total_truth) / max(total_truth, 1.0), 6),
     }
