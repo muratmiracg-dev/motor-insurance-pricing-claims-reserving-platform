@@ -104,8 +104,13 @@ def write_executive_summary(
 
 ## Reserving
 
-- Chain Ladder IBNR: TRY {reserve['chain_ladder_ibnr']:,.2f}
-- Bornhuetter-Ferguson IBNR: TRY {reserve['bornhuetter_ferguson_ibnr']:,.2f}
+Paid-triangle methods estimate the whole unpaid liability; IBNR is what remains after the
+case reserves already held on reported claims.
+
+- Case reserves on reported claims: TRY {reserve['case_reserve']:,.2f}
+- Chain Ladder unpaid (case + IBNR): TRY {reserve['chain_ladder_unpaid']:,.2f}; IBNR: TRY {reserve['chain_ladder_ibnr']:,.2f}
+- Bornhuetter-Ferguson unpaid (case + IBNR): TRY {reserve['bornhuetter_ferguson_unpaid']:,.2f}; IBNR: TRY {reserve['bornhuetter_ferguson_ibnr']:,.2f}
+- Synthetic true IBNR (backtest only): TRY {reserve['synthetic_true_ibnr']:,.2f}
 - Chain Ladder total error vs synthetic truth: {reserve['chain_ladder_total_error_pct']:.2%}
 - Bornhuetter-Ferguson total error vs synthetic truth: {reserve['bornhuetter_ferguson_total_error_pct']:.2%}
 

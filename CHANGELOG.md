@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- The reserving outputs labelled ultimate minus paid as "IBNR". The triangle is on a paid
+  basis, so that amount is the whole unpaid liability: TRY 160.72M of case reserves already held
+  on reported claims plus IBNR. Reported side by side with the case reserve on the claims page,
+  the TRY 170.58M "IBNR" double-counted the case reserves (true IBNR in the synthetic truth is
+  TRY 9.73M). Outputs now carry `*_unpaid` (ultimate - paid = case + IBNR), `case_reserve` and
+  `*_ibnr` (unpaid - case reserve; may be negative when case reserves are redundant): Chain
+  Ladder IBNR TRY 9.86M, Bornhuetter-Ferguson IBNR TRY -0.72M. `synthetic_true_ibnr` is added for
+  the backtest. Ultimates and errors are unchanged; the summary report, README, Power BI data,
+  DAX measures, dashboard spec and reserving mockup are updated, and tests check that IBNR
+  excludes case reserves and that paid + case reserve equals reported incurred.
 - Losses that occur before the valuation date but are reported after it (report delays run
   up to 30 days) were generated as `Open` claims with a case reserve, so the operational
   KPIs, the human-review queue and the claims-operations mockup treated 18 claims the insurer

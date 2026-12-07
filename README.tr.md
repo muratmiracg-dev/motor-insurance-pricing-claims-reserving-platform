@@ -45,8 +45,10 @@ Sonuçlar `20260902` tohumu ve `31.12.2025` değerleme tarihiyle yeniden üretil
 | OOT frekans kalibrasyonu | 0,982 |
 | OOT saf prim kalibrasyonu | 0,866 |
 | Prim artışı incelemesine giren poliçe | %33,59 |
-| Chain Ladder IBNR | 170,58 milyon TL |
-| Bornhuetter-Ferguson IBNR | 160,00 milyon TL |
+| Bildirilmiş hasarların muallak (dosya) rezervi | 160,72 milyon TL |
+| Chain Ladder ödenmemiş (dosya + IBNR) / IBNR | 170,58 / 9,86 milyon TL |
+| Bornhuetter-Ferguson ödenmemiş (dosya + IBNR) / IBNR | 160,00 / -0,72 milyon TL |
+| Sentetik gerçek IBNR (geriye dönük test) | 9,73 milyon TL |
 | İnsan inceleme kuyruğu | 427 hasar / %5,01 |
 | İnceleme hassasiyeti / rastgeleye göre lift | %12,88 / 3,47 kat |
 | Otomatik hasar reddi | 0 |
